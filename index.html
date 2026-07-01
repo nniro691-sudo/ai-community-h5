@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>51CTO 博客 - AI社区 H5</title>
+  <script src="https://unpkg.com/@phosphor-icons/web" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --brand: #3e71f6;
+      --brand-soft: #eff4ff;
+      --cyan: #22d3ee;
+      --ink: #172033;
+      --muted: #667085;
+      --weak: #98a2b3;
+      --line: #f4f6fa;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --shadow: none;
+      --radius: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(62, 113, 246, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 5%, rgba(34, 211, 238, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      padding: env(safe-area-inset-top) 16px 0;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(238, 242, 247, 0.8);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 148px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .robot {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 6px 12px rgba(62, 113, 246, 0.2));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(2px); }
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-title span:first-child {
+      font-size: 17px;
+    }
+
+    .brand-title span:last-child {
+      font-size: 17px;
+      color: transparent;
+      background: linear-gradient(90deg, var(--brand), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .top-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: #475467;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(238, 242, 247, 0.9);
+      border-radius: 50%;
+    }
+
+    .dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 7px;
+      height: 7px;
+      background: #ef4444;
+      border: 1px solid #fff;
+      border-radius: 50%;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .more-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(2px);
+      transition:
+        opacity 0.24s ease;
+    }
+
+    .more-mask.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .more-menu {
+      position: fixed;
+      left: 50%;
+      right: auto;
+      top: calc(58px + env(safe-area-inset-top));
+      z-index: 31;
+      width: calc(100% - 24px);
+      max-width: 480px;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -16px) scale(0.98);
+      transform-origin: top center;
+      transition:
+        opacity 0.24s ease,
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .more-menu.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .more-menu-group {
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .more-menu-handle {
+      display: none;
+    }
+
+    .more-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 0 18px;
+      color: #344054;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .more-menu-item + .more-menu-item {
+      border-top: 1px solid #f0f2f5;
+    }
+
+    .more-menu-item i {
+      color: #344054;
+      font-size: 20px;
+    }
+
+    .more-menu-item.logout {
+      justify-content: center;
+      margin-top: 0;
+      color: #98a2b3;
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 16px;
+    }
+
+    .more-menu-item:active {
+      background: #f8fafc;
+    }
+
+    .hero {
+      margin: 14px 14px 0;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(62, 113, 246, 0.9)),
+        url("https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80") center/cover;
+      box-shadow: 0 20px 50px rgba(62, 113, 246, 0.22);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -44px;
+      top: -44px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.24);
+      filter: blur(6px);
+    }
+
+    .hero-kicker {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #dff8ff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 9px;
+      max-width: 320px;
+      font-size: 27px;
+      line-height: 1.18;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 330px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 11px 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 17px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .section {
+      margin: 6px 10px 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 11px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: #fff;
+      background: linear-gradient(135deg, #73a8ff, var(--brand));
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(62, 113, 246, 0.18);
+    }
+
+    .section-title i.hot-recommend-icon {
+      background: linear-gradient(135deg, #ffb020, #ff5a36);
+      box-shadow: 0 8px 16px rgba(255, 90, 54, 0.18);
+    }
+
+    .section-title i.hot-topic-icon {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      box-shadow: 0 8px 16px rgba(124, 58, 237, 0.18);
+    }
+
+    .section-link {
+      color: var(--weak);
+      padding: 6px 0 6px 12px;
+      border: 0;
+      cursor: pointer;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .feed {
+      display: grid;
+      gap: 12px;
+    }
+
+    #hotFeed,
+    #articleListFeed {
+      gap: 0;
+      padding: 0 4px;
+    }
+
+    .reveal-card {
+      --reveal-x: 0px;
+      --reveal-y: 46px;
+      opacity: 0;
+      transform:
+        perspective(900px)
+        translate3d(var(--reveal-x), var(--reveal-y), 0)
+        scale(0.92);
+      transform-origin: center bottom;
+      transition:
+        opacity 0.9s ease,
+        transform 1.12s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-card.in-view {
+      opacity: 1;
+      transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+    }
+
+    .section-head.reveal-card,
+    .section-head.reveal-card.in-view {
+      box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .article-card {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .article-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: 12px;
+      padding: 15px;
+    }
+
+    .article-thumb {
+      width: 108px;
+      height: 92px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #f1f5f9;
+    }
+
+    .article-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 7px;
+      color: #fff;
+      background: linear-gradient(90deg, #60a5fa, #3b82f6);
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 7px;
+      color: #f97316;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .article-title {
+      margin: 0;
+      display: -webkit-box;
+      overflow: hidden;
+      color: #101828;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .article-desc {
+      margin: 7px 0 0;
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 15px 13px;
+      border-top: 1px solid #f3f6fa;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 7px;
+    }
+
+    .author img {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #f1f5f9;
+    }
+
+    .author span {
+      overflow: hidden;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .article-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--weak);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .article-actions span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .article-category-panel {
+      display: grid;
+      gap: 10px;
+      margin: 0 -10px;
+      padding: 0 10px 2px;
+    }
+
+    .article-category-tabs {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .article-category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-item {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      color: #475467;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .category-item.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-color: #dce8ff;
+    }
+
+    .category-item i {
+      font-size: 15px;
+    }
+
+    .category-item .category-arrow {
+      color: #b8c0cc;
+      font-size: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .category-item.active .category-arrow {
+      color: var(--brand);
+      transform: rotate(90deg);
+    }
+
+    .article-subcategory-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.035);
+      scrollbar-width: none;
+    }
+
+    .article-subcategory-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subcategory-item {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      color: #667085;
+      background: #f7f9fc;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .subcategory-item.active {
+      color: #fff;
+      background: linear-gradient(135deg, #4c7dff, #2f64d8);
+      box-shadow: 0 8px 18px rgba(62, 113, 246, 0.2);
+    }
+
+    .list-article-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      gap: 10px 12px;
+      padding: 14px 0 16px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .list-article-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 0;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .list-article-author,
+    .list-article-views {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .list-article-author {
+      flex: 1;
+    }
+
+    .list-article-side {
+      display: grid;
+      justify-items: end;
+      gap: 6px;
+    }
+
+    .list-article-head {
+      grid-column: 1 / -1;
+    }
+
+    .list-article-main {
+      min-width: 0;
+    }
+
+    .list-article-meta img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f1f5f9;
+    }
+
+    .original-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      padding: 0 5px;
+      margin-right: 5px;
+      color: #fff;
+      background: #ff8a2a;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      vertical-align: 1px;
+    }
+
+    .original-badge.featured {
+      color: #fff;
+      background: #3e71f6;
+    }
+
+    .original-badge.pinned {
+      color: #fff;
+      background: #ef4444;
+    }
+
+    .list-article-card h3 {
+      margin: 0;
+      display: -webkit-box;
+      overflow: hidden;
+      color: #1d2939;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.45;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .list-article-card p {
+      margin: 0;
+      display: -webkit-box;
+      overflow: hidden;
+      color: #667085;
+      font-size: 12px;
+      line-height: 1.65;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .list-article-thumb {
+      width: 112px;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f1f5f9;
+    }
+
+    .list-article-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .list-article-views {
+      flex: 0 0 auto;
+      gap: 4px;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 800;
+      justify-self: end;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      margin: 0 -14px;
+      padding: 0 14px 3px;
+      scrollbar-width: none;
+    }
+
+    .topic-card,
+    .news-card,
+    .author-card,
+    .course-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .topic-card {
+      padding: 16px;
+    }
+
+    .discussion-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .discussion-question {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #f3f6fa;
+    }
+
+    .discussion-question p {
+      margin: 0 0 10px;
+      color: #101828;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .discussion-question button {
+      padding: 0;
+      color: var(--brand);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .bullet-screen {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f8fbff, #fff);
+    }
+
+    .bullet-screen::before,
+    .bullet-screen::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: 28px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bullet-screen::before {
+      top: 0;
+      background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
+    }
+
+    .bullet-screen::after {
+      bottom: 0;
+      background: linear-gradient(0deg, #fff, rgba(255, 255, 255, 0));
+    }
+
+    .bullet-track {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 12px 20px;
+      animation: marquee-up 26s linear infinite;
+    }
+
+    .bullet-screen:hover .bullet-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-up {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+
+    .bullet {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+      padding: 6px 10px 6px 7px;
+      color: #344054;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .bullet:nth-child(even) {
+      color: var(--brand);
+    }
+
+    .bullet-content {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bullet-content img {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #f1f5f9;
+    }
+
+    .bullet-content span {
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 550;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bullet-like {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex: 0 0 auto;
+      padding: 0;
+      color: var(--weak);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bullet-like.liked {
+      color: var(--brand);
+    }
+
+    .bullet-like.bump i {
+      animation: like-pop 0.35s ease;
+    }
+
+    @keyframes like-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.45) rotate(-10deg); }
+      100% { transform: scale(1); }
+    }
+
+    .discussion-input {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border-top: 1px solid #f3f6fa;
+    }
+
+    .discussion-input input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .discussion-input button {
+      height: 40px;
+      padding: 0 16px;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .topic-highlight {
+      margin-bottom: 12px;
+      padding: 12px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .topic-list li {
+      color: #475467;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .news-card {
+      padding: 16px;
+    }
+
+    .news-rank-card {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 10px 10px;
+      background:
+        radial-gradient(circle at 86% 0%, rgba(255, 149, 0, 0.18), transparent 30%),
+        linear-gradient(180deg, #fffaf2 0%, #ffffff 42%);
+    }
+
+    .news-rank-card::before {
+      content: "";
+      position: absolute;
+      right: -38px;
+      top: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 178, 72, 0.14);
+      pointer-events: none;
+    }
+
+    .news-rank-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .news-rank-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #101828;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .news-rank-title i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff9f1c, #ef4444);
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(239, 68, 68, 0.18);
+      font-size: 17px;
+    }
+
+    .news-rank-title i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff9f1c, #ef4444);
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(239, 68, 68, 0.18);
+      font-size: 17px;
+    }
+
+    .news-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      color: #ef6820;
+      background: rgba(255, 247, 237, 0.92);
+      border: 1px solid #fed7aa;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .news-rank-list {
+      position: relative;
+      display: grid;
+      gap: 6px;
+    }
+
+    .news-timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding: 4px 0 4px 18px;
+    }
+
+    .news-timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e8eef6;
+      border-radius: 999px;
+    }
+
+    .news-list-item {
+      position: relative;
+      padding: 15px;
+      background: #fbfcff;
+      border: 1px solid #f0f4fa;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.035);
+    }
+
+    .news-list-item::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 19px;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border: 3px solid var(--brand);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #f7f9fc;
+    }
+
+    .news-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .news-list-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .news-category,
+    .news-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 22px;
+      padding: 3px 7px;
+      color: var(--brand);
+      background: #eef4ff;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .news-submit {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      color: #f2861d;
+      background: #fffaf2;
+      border: 1px solid #f8e2bd;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .news-list-item h3 {
+      margin: 0;
+      color: #1d2939;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .news-list-item p {
+      margin: 9px 0 0;
+      color: #667085;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .news-source {
+      margin-top: 12px;
+      padding-top: 10px;
+      color: #98a2b3;
+      border-top: 1px solid #edf1f6;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .news-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+      padding: 8px 9px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 237, 213, 0.78);
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .news-item:first-child {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px;
+      padding: 10px;
+      background: linear-gradient(135deg, #fff7ed, #ffffff);
+      border-color: #fed7aa;
+      box-shadow: none;
+    }
+
+    .news-item::before {
+      display: none;
+    }
+
+    .news-item p {
+      margin: 0;
+      color: #333333;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.35;
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .news-feature-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .news-feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      color: #ef6820;
+      background: #fff1e7;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .news-item:first-child p {
+      color: #333333;
+      font-size: 14px;
+      font-weight: 1000;
+    }
+
+    .news-feature-desc {
+      display: -webkit-box;
+      overflow: hidden;
+      margin: 0;
+      color: #667085;
+      font-size: 12px;
+      line-height: 1.65;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .news-item span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      color: var(--weak);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .news-heat {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      padding: 1px 3px;
+      color: #ef6820;
+      background: rgba(255, 244, 232, 0.9);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 1000;
+      white-space: nowrap;
+    }
+
+    .news-heat i {
+      color: #ff8a2a;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .news-item:first-child .news-heat {
+      color: #ef4444;
+      background: rgba(255, 241, 241, 0.95);
+    }
+
+    .course-card {
+      flex: 0 0 230px;
+      overflow: hidden;
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+    }
+
+    .course-body {
+      padding: 13px;
+    }
+
+    .course-body h3 {
+      margin: 0;
+      color: #101828;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .course-body p {
+      margin: 8px 0 0;
+      color: var(--weak);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .course-category-tabs,
+    .course-filter-row {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      margin: 0 -14px;
+      padding: 0 14px 4px;
+      scrollbar-width: none;
+    }
+
+    .course-category-tabs::-webkit-scrollbar,
+    .course-filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .course-tab,
+    .course-filter {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      color: #475467;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .course-tab.active,
+    .course-filter.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-color: #dce8ff;
+    }
+
+    .course-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      margin-top: 12px;
+      padding: 0 13px;
+      color: var(--weak);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .course-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .course-search button {
+      color: var(--brand);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .course-filter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      color: var(--weak);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    #courseList {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .learning-course-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .learning-cover {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      padding: 10px;
+      color: #fff;
+      background: linear-gradient(135deg, #cc1423, #ef4444);
+      border-radius: 14px;
+      margin: 10px 10px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .learning-cover.blue {
+      background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+    }
+
+    .learning-cover.purple {
+      background: linear-gradient(135deg, #312e81, #7c3aed);
+    }
+
+    .learning-cover.orange {
+      background: linear-gradient(135deg, #ea580c, #fb923c);
+    }
+
+    .learning-cover.red {
+      background: linear-gradient(135deg, #dc2626, #f87171);
+    }
+
+    .learning-cover::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 68px;
+      height: 68px;
+      border: 12px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+    }
+
+    .learning-cover strong {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .learning-cover span {
+      position: relative;
+      z-index: 1;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    .learning-body {
+      padding: 10px;
+    }
+
+    .learning-body h3 {
+      margin: 0;
+      color: #1d2939;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 900;
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .learning-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-top: 8px;
+      color: #98a2b3;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .learning-desc {
+      margin: 8px 0 0;
+      display: -webkit-box;
+      overflow: hidden;
+      color: #667085;
+      font-size: 11px;
+      line-height: 1.55;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .learning-price {
+      margin-top: 9px;
+      color: #1d2939;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .article-card,
+    .discussion-card,
+    .topic-card,
+    .news-card,
+    .news-rank-card,
+    .news-list-item,
+    .course-card,
+    .learning-course-card,
+    .author-card,
+    .profile-card,
+    .profile-join-card,
+    .profile-post-card,
+    .detail-body,
+    .comment-box,
+    .article-nav,
+    .article-subcategory-tabs,
+    .category-item,
+    .course-tab,
+    .course-filter {
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .article-thumb,
+    .list-article-thumb,
+    .learning-cover {
+      border-radius: 4px;
+    }
+
+    .author-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+    }
+
+    .author-card img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #f1f5f9;
+    }
+
+    .author-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      overflow: hidden;
+      color: #101828;
+      font-size: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .author-info span {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      color: var(--weak);
+      font-size: 11px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .follow-btn {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .profile-page {
+      margin-top: 0;
+    }
+
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 14px 18px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.24), transparent 24%),
+        radial-gradient(circle at 12% 96%, rgba(34, 211, 238, 0.22), transparent 28%),
+        linear-gradient(135deg, #1f55b6 0%, #2f64d8 52%, #17429b 100%);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 18px 38px rgba(47, 100, 216, 0.18);
+    }
+
+    .profile-hero::after {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -36px;
+      width: 132px;
+      height: 132px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 34px;
+      transform: rotate(12deg);
+    }
+
+    .profile-blog-name {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .profile-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      padding: 16px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .profile-topline {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .profile-avatar {
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      border: 4px solid #fff;
+      border-radius: 50%;
+      background: #f1f5f9;
+      object-fit: cover;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+
+    .profile-identity {
+      flex: 1;
+      min-width: 0;
+      padding-top: 3px;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .profile-name {
+      margin: 0;
+      overflow: hidden;
+      color: #111827;
+      font-size: 18px;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-badge {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      color: #2f64d8;
+      background: #eef4ff;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .profile-sign {
+      margin: 7px 0 0;
+      color: #667085;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 16px;
+      padding: 12px 0;
+      background: #f7f9ff;
+      border-radius: 16px;
+    }
+
+    .profile-stat {
+      position: relative;
+      text-align: center;
+    }
+
+    .profile-stat + .profile-stat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: #e4e9f5;
+    }
+
+    .profile-stat strong {
+      display: block;
+      color: #101828;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .profile-stat span {
+      display: block;
+      margin-top: 6px;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .profile-medals {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .profile-medal {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(62, 113, 246, 0.18);
+    }
+
+    .profile-medal:nth-child(1) {
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+    }
+
+    .profile-medal:nth-child(2) {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    }
+
+    .profile-medal:nth-child(3) {
+      background: linear-gradient(135deg, #34d399, #22c55e);
+    }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .profile-info-btn,
+    .profile-follow-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 1;
+      padding: 9px 12px;
+      color: #4666a9;
+      background: #f8fbff;
+      border: 1px solid #d9e2f3;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .profile-follow-btn {
+      color: #fff;
+      background: linear-gradient(135deg, #4c7dff, #2f64d8);
+      border-color: transparent;
+      box-shadow: 0 10px 20px rgba(62, 113, 246, 0.22);
+    }
+
+    .profile-join-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 14px 0;
+      padding: 13px 14px;
+      color: #344054;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .profile-join-card span {
+      color: #101828;
+      font-weight: 900;
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .profile-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .profile-tabs button {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      color: #667085;
+      background: transparent;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .profile-tabs button.active {
+      color: #fff;
+      background: linear-gradient(135deg, #4c7dff, #2f5eea);
+      box-shadow: 0 8px 18px rgba(62, 113, 246, 0.22);
+    }
+
+    .profile-filter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #98a2b3;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .profile-filter div {
+      display: flex;
+      gap: 12px;
+    }
+
+    .profile-post-card {
+      padding: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .profile-post-title {
+      margin: 0;
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 900;
+    }
+
+    .profile-post-author {
+      display: block;
+      margin-top: 5px;
+      color: #667085;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .profile-post-tag {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 5px 9px;
+      color: #98a2b3;
+      background: #f5f7fb;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .profile-post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .profile-post-meta .original-badge {
+      margin: 0;
+    }
+
+    .profile-post-topic {
+      color: #3e71f6;
+      font-weight: 900;
+    }
+
+    .profile-pin {
+      margin-left: auto;
+      color: #98a2b3;
+    }
+
+    .article-card,
+    .discussion-card,
+    .topic-card,
+    .news-card,
+    .news-rank-card,
+    .news-list-item,
+    .course-card,
+    .learning-course-card,
+    .author-card,
+    .profile-card,
+    .profile-join-card,
+    .profile-post-card,
+    .detail-body,
+    .comment-box,
+    .article-nav,
+    .article-subcategory-tabs,
+    .category-item,
+    .course-tab,
+    .course-filter {
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.22s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    #page-list {
+      min-height: calc(100vh - 58px - 78px);
+      background: #f7f8fa;
+    }
+
+    #page-list .list-article-card {
+      gap: 8px;
+      padding: 15px 0 16px;
+    }
+
+    #page-list .list-article-card.no-image {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #page-list .list-article-card.no-image .list-article-side {
+      display: none;
+    }
+
+    #page-list .list-article-card h3 {
+      -webkit-line-clamp: 2;
+    }
+
+    #page-list .list-article-card p {
+      margin-top: 2px;
+      -webkit-line-clamp: 2;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      place-items: center;
+      width: 100%;
+      max-width: 480px;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(238, 242, 247, 0.92);
+      box-shadow: 0 -14px 30px rgba(15, 23, 42, 0.06);
+      transform: translateX(-50%);
+      backdrop-filter: blur(18px);
+    }
+
+    .tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 52px;
+      color: var(--weak);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 18px;
+      transform: translateY(0) scale(1);
+      transition:
+        color 0.24s ease,
+        transform 0.24s ease,
+        background 0.24s ease;
+    }
+
+    .tab::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 18px;
+      height: 3px;
+      opacity: 0;
+      background: linear-gradient(90deg, #73a8ff, var(--brand));
+      border-radius: 999px;
+      transform: translateX(-50%) scaleX(0.3);
+      transition:
+        opacity 0.24s ease,
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      font-size: 21px;
+      border-radius: 50%;
+      transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.24s ease,
+        background 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .tab span {
+      transition: transform 0.24s ease;
+    }
+
+    .tab.active {
+      color: var(--brand);
+      transform: translateY(0);
+    }
+
+    .tab.active::before {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .tab.active i {
+      color: #fff;
+      background: linear-gradient(135deg, #73a8ff, var(--brand));
+      box-shadow: 0 8px 16px rgba(62, 113, 246, 0.2);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .tab:active {
+      transform: translateY(-1px) scale(0.96);
+    }
+
+    .detail {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 40;
+      overflow-y: auto;
+      background: var(--bg);
+      animation: slide-up 0.24s ease;
+    }
+
+    .detail.active {
+      display: block;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .detail-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      padding: env(safe-area-inset-top) 16px 0;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .detail-top strong {
+      font-size: 15px;
+    }
+
+    .detail-cover {
+      display: none;
+    }
+
+    .detail-body {
+      margin: 0 14px 24px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .detail-body h1 {
+      margin: 0 0 12px;
+      color: #101828;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+    }
+
+    .detail-body p {
+      color: #475467;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .detail-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 12px 0 16px;
+      padding: 12px;
+      color: #667085;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .detail-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .article-quote {
+      margin: 14px 0;
+      padding: 13px 14px;
+      color: #667085;
+      background: #f8fafc;
+      border-left: 3px solid #d8e4f5;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 22px 0 16px;
+      padding: 14px 0;
+      border-top: 1px solid #eef2f7;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .detail-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: #98a2b3;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .detail-action i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #667085;
+      background: #fff;
+      border: 1px solid #eef2f7;
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+      font-size: 17px;
+    }
+
+    .article-nav {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 20px;
+      color: #667085;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .comment-box {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .comment-box img,
+    .comment-item img {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #eef6ff;
+    }
+
+    .comment-box input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 12px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .comment-box button {
+      height: 38px;
+      padding: 0 13px;
+      color: #475467;
+      background: #f1f5f9;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .comments-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+
+    .comments-head strong {
+      color: #101828;
+      font-size: 16px;
+    }
+
+    .comments-head span {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f3f6fa;
+    }
+
+    .comment-item:last-child {
+      border-bottom: 0;
+    }
+
+    .comment-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .comment-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .comment-title span {
+      color: #98a2b3;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .comment-content p {
+      margin: 0 0 8px;
+      color: #344054;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .comment-tools {
+      display: flex;
+      gap: 14px;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 112px;
+      z-index: 60;
+      display: none;
+      padding: 10px 14px;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      transform: translateX(-50%);
+    }
+
+    .toast.show {
+      display: block;
+      animation: toast 1.6s ease forwards;
+    }
+
+    @keyframes toast {
+      0%, 100% { opacity: 0; transform: translate(-50%, 8px); }
+      15%, 80% { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* Global type scale: slightly larger, with softer weights. */
+    .section-title,
+    .news-rank-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .article-title,
+    .list-article-card h3,
+    .news-list-item h3,
+    .profile-post-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .article-desc,
+    .list-article-card p,
+    .news-list-item p,
+    .discussion-question p,
+    .comment-content p {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .news-item p,
+    .news-item:first-child p {
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .label,
+    .badge,
+    .original-badge,
+    .section-link,
+    .category-item,
+    .subcategory-item,
+    .course-tab,
+    .course-filter,
+    .article-actions,
+    .list-article-meta,
+    .list-article-views,
+    .news-date,
+    .news-submit,
+    .news-source,
+    .learning-meta,
+    .comment-tools,
+    .tab {
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .author span,
+    .bullet-content span,
+    .bullet-like,
+    .news-item span,
+    .profile-sign,
+    .profile-filter,
+    .profile-post-meta {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .learning-cover strong,
+    .learning-body h3 {
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .learning-desc,
+    .learning-price {
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    button,
+    .more-menu-item,
+    .profile-info-btn,
+    .profile-follow-btn {
+      font-weight: 650;
+    }
+
+    #page-home .discussion-question p {
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.55;
+    }
+
+    #page-home .bullet-content span {
+      font-size: 14px;
+      font-weight: 550;
+    }
+
+    #page-home .bullet-like {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 360px) {
+      .article-main {
+        grid-template-columns: minmax(0, 1fr) 92px;
+      }
+
+      .article-thumb {
+        width: 92px;
+        height: auto;
+      }
+
+      .brand-title span:first-child,
+      .brand-title span:last-child {
+        font-size: 15px;
+      }
+
+      .brand-logo {
+        width: 136px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" onclick="switchPage('home')">
+        <img class="brand-logo" src="./ai-community-logo.png" alt="51CTO AI社区">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="toggleMoreMenu(event)" aria-label="更多选项" aria-expanded="false">
+          <i class="ph ph-dots-three"></i>
+        </button>
+        <div id="moreMask" class="more-mask" onclick="closeMoreMenu()" aria-hidden="true"></div>
+        <div id="moreMenu" class="more-menu" aria-hidden="true">
+          <div class="more-menu-handle"></div>
+          <div class="more-menu-group">
+            <button class="more-menu-item" onclick="handleMoreAction('基础信息设置')"><i class="ph ph-squares-four"></i><span>基础信息设置</span></button>
+            <button class="more-menu-item logout" onclick="handleMoreAction('退出登录')">退出登录</button>
+          </div>
+        </div>
+        <img class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Me" alt="张小婷">
+      </div>
+    </header>
+
+    <main>
+      <section id="page-home" class="page active">
+        <section class="section">
+          <div class="news-card news-rank-card" id="homeNewsList" onclick="openNewsList(event)"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><i class="ph-bold ph-chat-circle-dots"></i>技术讨论</h2>
+          </div>
+          <div class="discussion-card">
+            <div class="discussion-question">
+              <p>如果只能让你的电脑里面仅保留一个 AI 产品，你会选择留下谁呢？</p>
+              <button onclick="switchPage('discussion')">查看详情</button>
+            </div>
+            <div class="bullet-screen">
+              <div id="discussionBullets" class="bullet-track"></div>
+            </div>
+            <div class="discussion-input">
+              <input id="discussionInput" type="text" placeholder="发送评论吧～～">
+              <button onclick="submitDiscussion()">发送</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div id="hotFeed" class="feed"></div>
+        </section>
+
+      </section>
+
+      <section id="page-list" class="page">
+        <section class="section">
+          <div id="articleCategoryList" class="article-category-panel"></div>
+        </section>
+        <section class="section">
+          <div id="articleListFeed" class="feed"></div>
+        </section>
+      </section>
+
+      <section id="page-discussion" class="page">
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><i class="ph-bold ph-chat-circle-dots"></i>技术讨论</h2>
+            <span class="section-link">详情</span>
+          </div>
+          <div class="discussion-card">
+            <div class="discussion-question">
+              <p>如果只能让你的电脑里面仅保留一个 AI 产品，你会选择留下谁呢？</p>
+              <button onclick="switchPage('home')">返回首页</button>
+            </div>
+            <div class="bullet-screen">
+              <div id="discussionPageBullets" class="bullet-track"></div>
+            </div>
+            <div class="discussion-input">
+              <input id="discussionPageInput" type="text" placeholder="发送评论吧～～">
+              <button onclick="submitDiscussion('discussionPageInput')">发送</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-topics" class="page">
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><i class="ph-bold ph-hash"></i>热门话题</h2>
+            <span class="section-link">OpenClaw 专题</span>
+          </div>
+          <div class="topic-card">
+            <div class="topic-highlight"># 我靠OpenClaw，把“重复活”干成“躺平活”</div>
+            <ul id="topicPageList" class="topic-list"></ul>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-courses" class="page">
+        <section class="section">
+          <div id="courseCategoryList" class="course-category-tabs"></div>
+        </section>
+        <section class="section">
+          <div id="courseFilterList" class="course-filter-row"></div>
+          <div class="course-filter-meta">
+            <span>排序：最热</span>
+            <span>难度：全部 · 免费课程可筛选</span>
+          </div>
+        </section>
+        <section class="section">
+          <div id="courseList" class="feed"></div>
+        </section>
+      </section>
+
+      <section id="page-news" class="page">
+        <section class="section">
+          <div class="news-card" id="newsList"></div>
+        </section>
+      </section>
+
+      <section id="page-authors" class="page">
+        <section class="profile-page">
+          <div class="profile-hero">
+            <div class="profile-blog-name">wx60b78e26d0f87的博客</div>
+            <div class="profile-card">
+              <div class="profile-topline">
+                <img class="profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=tingyaya" alt="婷丫丫">
+                <div class="profile-identity">
+                  <div class="profile-name-row">
+                    <h2 class="profile-name">婷丫丫</h2>
+                    <span class="profile-badge">51CTO博主</span>
+                  </div>
+                  <p class="profile-sign">这里还空空的，快去用一句话来介绍自己吧</p>
+                  <div class="profile-medals" aria-label="社区徽章">
+                    <span class="profile-medal"><i class="ph-fill ph-shield-star"></i></span>
+                    <span class="profile-medal"><i class="ph-fill ph-cube"></i></span>
+                    <span class="profile-medal"><i class="ph-fill ph-medal"></i></span>
+                  </div>
+                </div>
+              </div>
+              <div class="profile-stats">
+                <div class="profile-stat"><strong>104</strong><span>人气</span></div>
+                <div class="profile-stat"><strong>1</strong><span>原创</span></div>
+                <div class="profile-stat"><strong>0</strong><span>粉丝</span></div>
+                <div class="profile-stat"><strong>52</strong><span>阅读数</span></div>
+              </div>
+              <div class="profile-actions">
+                <button class="profile-info-btn" onclick="showToast('查看基本信息')"><i class="ph ph-pencil-simple"></i>基本信息</button>
+                <button class="profile-follow-btn" onclick="showToast('已订阅关注')"><i class="ph ph-plus"></i>订阅关注</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-join-card">
+            <div><i class="ph-fill ph-briefcase"></i> 于 <span>2021-06-02</span> 加入 51CTO</div>
+            <span>4.9年</span>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="profile-tabs">
+            <button class="active" type="button">动态</button>
+            <button type="button">博客</button>
+            <button type="button">分类</button>
+            <button type="button">订阅/关注</button>
+          </div>
+          <div class="profile-filter">
+            <div><span>按发布时间</span><span>按阅读量</span></div>
+            <span>公开 <i class="ph ph-caret-down"></i></span>
+          </div>
+          <article class="profile-post-card" onclick="openDetail(0)">
+            <h3 class="profile-post-title"># 聊一聊悟空编辑器 #</h3>
+            <span class="profile-post-author">blogblogblogblogblogblogblogblogblogblog</span>
+            <span class="profile-post-tag">blog</span>
+            <div class="profile-post-meta">
+              <span class="original-badge">原创</span>
+              <span>2021-10-21 18:32:23</span>
+              <span>52 阅读</span>
+              <span>12点赞</span>
+              <span>1收藏</span>
+              <span>8评论</span>
+              <span class="profile-post-topic">@ 聊一聊WuKong智能编辑</span>
+              <span class="profile-pin">置顶</span>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button class="tab active" data-page="home" onclick="switchPage('home')"><i class="ph-fill ph-house"></i><span>首页</span></button>
+    <button class="tab" data-page="list" onclick="switchPage('list')"><i class="ph ph-files"></i><span>文章</span></button>
+    <button class="tab" data-page="courses" onclick="switchPage('courses')"><i class="ph ph-graduation-cap"></i><span>学堂</span></button>
+    <button class="tab" data-page="news" onclick="switchPage('news')"><i class="ph ph-lightning"></i><span>快讯</span></button>
+  </nav>
+
+  <article id="detail" class="detail" aria-hidden="true">
+    <div class="detail-top">
+      <button class="icon-btn" onclick="closeDetail()"><i class="ph ph-arrow-left"></i></button>
+      <strong>文章详情</strong>
+      <button class="icon-btn" onclick="showToast('已收藏')"><i class="ph ph-star"></i></button>
+    </div>
+    <img id="detailCover" class="detail-cover" src="" alt="">
+    <div class="detail-body" id="detailContent"></div>
+  </article>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const articles = [
+      {
+        type: "资讯",
+        title: "谷歌或将推出无屏健身手环 Fitbit Air，主打 AI 数字化健康教练",
+        desc: "谷歌拟于2026年推出无屏健身手环Fitbit Air，定价99美元，主打极简设计并提供多款配色与表带选择。该产品通过振动反馈实现交互，专注运动监测功能，包括心率、睡眠等健康指标追踪。",
+        author: "刘大猫26",
+        time: "18分钟前",
+        views: "15",
+        likes: "28",
+        comments: "6",
+        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=liudamao26",
+        badges: ["原创"]
+      },
+      {
+        type: "资讯",
+        title: "福客AI获阿里重磅投资！AI Agent 助力电商新革命",
+        desc: "阿里巴巴战略投资福客AI，双方将共同推进电商领域数字生产力升级。合作聚焦AI技术在商家运营中的深度应用，覆盖服务、导购、交易等全流程。",
+        author: "刘大猫26",
+        time: "18分钟前",
+        views: "7",
+        likes: "16",
+        comments: "3",
+        image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=500&q=80",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=liudamao26",
+        badges: ["原创"]
+      },
+      {
+        type: "博文",
+        title: "首款全疾病覆盖的颅脑 CT 辅助报告生成大模型问世！",
+        desc: "在医疗科技快速发展的今天，影禾医脉与北京天坛医院联手推出了一款颇具创新意义的人工智能产品“小君医生2.0”。这款全球首个全疾病覆盖的颅脑 CT 辅助报告生成大模型，旨在利用先进的AI能力提升医疗影像报告效率。",
+        author: "刘大猫26",
+        time: "20分钟前",
+        views: "5",
+        likes: "12",
+        comments: "2",
+        image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=liudamao26",
+        badges: ["原创"]
+      },
+      {
+        type: "资讯",
+        title: "AI 发展加速引发焦虑，Anthropic 负责人希望用户能轻松跟上",
+        desc: "AI行业快速迭代引发用户焦虑，Anthropic公司产品负责人Cat Wu指出，当前AI产品的高频更新让用户产生“错失恐惧症”。与过去每月更新不同，现在用户需要持续关注社交平台追踪最新功能。",
+        author: "刘大猫26",
+        time: "20分钟前",
+        views: "10",
+        likes: "18",
+        comments: "4",
+        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=500&q=80",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=liudamao26",
+        badges: ["原创"]
+      },
+      {
+        type: "资讯",
+        title: "宝马发布全新AI智能座舱助手 能理解用户复杂出行需求",
+        desc: "宝马携手阿里云推出三款AI智能助手，包括“用车专家”、“出行伙伴”和“百科达人”，率先搭载于新世代BMW iX3长轴距版。出行伙伴能理解复杂需求并生成个性化行程方案。",
+        author: "刘大猫26",
+        time: "20分钟前",
+        views: "8",
+        likes: "14",
+        comments: "5",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=500&q=80",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=liudamao26",
+        badges: ["原创"]
+      }
+    ];
+
+    const articleCategories = [
+      { icon: "ph-file-text", name: "全部文章" },
+      { icon: "ph-file", name: "OpenClaw" },
+      { icon: "ph-briefcase", name: "AI 办公", children: ["PPT 生成", "表格处理", "思维导图", "文档工具", "翻译工具", "图像设计", "UI/UX 设计"] },
+      { icon: "ph-gear-six", name: "AI 智能体", children: ["Agent 搭建", "工作流编排", "智能客服", "企业应用"] },
+      { icon: "ph-pencil-line", name: "AI 助手", children: ["写作助手", "效率助手", "知识管理"] },
+      { icon: "ph-chat-circle-dots", name: "AI 编程", children: ["代码生成", "代码审查", "测试调试", "IDE 插件"] },
+      { icon: "ph-graduation-cap", name: "AI 开发平台", children: ["模型服务", "应用开发", "数据标注"] },
+      { icon: "ph-brain", name: "大模型", children: ["模型评测", "推理优化", "多模态"] },
+      { icon: "ph-toolbox", name: "模型工具", children: ["训练工具", "部署工具", "监控工具"] }
+    ];
+    let activeArticleCategory = "全部文章";
+    let activeArticleSubCategory = "";
+
+    const courseCategories = [
+      "全部",
+      "DeepSeek/Agent/RAG",
+      "提示词",
+      "大模型开发/架构/多模态",
+      "预训练/微调/算法",
+      "AI绘画/视频",
+      "AI办公",
+      "AI编程/代码",
+      "AI商业化/阿里/华为",
+      "深度学习",
+      "机器学习",
+      "NLP自然语言处理",
+      "计算机视觉",
+      "语音识别",
+      "人工智能"
+    ];
+    const courseFilters = ["最热", "最新", "价格", "全部", "初级", "中级", "高级", "免费课程"];
+    let activeCourseCategory = "全部";
+    let activeCourseFilter = "最热";
+
+    const courses = [
+      {
+        title: "AI自动化运维开发快速入门",
+        subtitle: "不懂编程也能写工具",
+        hours: "12课时",
+        learners: "60,590学习",
+        rating: "5.0分",
+        desc: "AI自动化运维开发快速入门，运维工程师+AI、DBA+AI、数据工程师+AI，不懂编程也能写工具",
+        price: "¥ 199.00",
+        theme: "red"
+      },
+      {
+        title: "OpenClaw Skills开发全流程精讲-李晓华博士",
+        subtitle: "OpenClaw Skills 开发全流程精讲",
+        hours: "4课时",
+        learners: "2,077学习",
+        rating: "5.0分",
+        desc: "手把手带你掌握 OpenClaw 技能开发全流程，从配置到发布完整实践。",
+        price: "¥ 39.90",
+        theme: "blue"
+      },
+      {
+        title: "OpenClaw:一人公司生存指南:雇佣你的AI 虚拟团队",
+        subtitle: "OpenClaw 打造一人公司",
+        hours: "19课时",
+        learners: "16,329学习",
+        rating: "5.0分",
+        desc: "玩转 OpenClaw，集成飞书、掌趣长记忆与主动推送，为一人公司雇佣 AI 团队。",
+        price: "¥ 119.00",
+        theme: "purple"
+      },
+      {
+        title: "Clawdbot/OpenClaw全方位剖析",
+        subtitle: "零基础搞定OpenClaw部署",
+        hours: "10课时",
+        learners: "1,862学习",
+        rating: "4.8分",
+        desc: "OpenClaw全方位剖析，适合想快速理解智能体应用开发链路的同学。",
+        price: "¥ 39.90",
+        theme: "blue"
+      },
+      {
+        title: "AI Agent智能体Coze应用开发工程师精品体系课",
+        subtitle: "智能体开发工程师零基础入门",
+        hours: "93课时",
+        learners: "14,337学习",
+        rating: "5.0分",
+        desc: "零基础入门AI智能体Agent开发，拖拽式低代码开发智能体小程序，接单做外包降本增效！",
+        price: "¥ 285.00",
+        theme: "orange"
+      },
+      {
+        title: "LLM 推理优化与部署实战",
+        subtitle: "LLM 推理优化与部署实战",
+        hours: "66课时",
+        learners: "3,612学习",
+        rating: "5.0分",
+        desc: "帮助技术开发者、AI工程师快速掌握 LLM 推理核心瓶颈、性能指标、优化方案及部署实践。",
+        price: "¥ 199.00",
+        theme: "red"
+      }
+    ];
+
+    const news = [
+      {
+        category: "产品演示",
+        date: "2026年5月14日",
+        title: "OpenAI 连续展示 Codex 的计算机使用与企业财务场景能力",
+        desc: "OpenAI 在官方视频和产品内容中连续展示 Codex 的新能力，包括“计算机使用”操作演示，以及在财务团队中生成业务回顾、报表和模型检查等工作流；同时有外部开发者案例显示 Codex 可直接操作 Telegram 应用完成取 token 等任务。",
+        source: "YouTube,openai,Twitter / X",
+        submissions: "提交3次"
+      },
+      {
+        category: "产品发布",
+        date: "2026年5月14日",
+        title: "百度在 Baidu Create 集中发布多款 AI Agent 产品，覆盖工业决策、数字人与编码代理",
+        desc: "百度在 Baidu Create 期间连续发布或升级多项 AI Agent 相关产品，包括面向复杂工业场景的 Famou Agent 2.0、数字人平台曦境及其国际版，以及 Miaoda 应用版和企业版，产品方向从工业智能决策延伸到内容生产和软件开发。",
+        source: "Twitter / X",
+        submissions: "提交3次"
+      },
+      {
+        category: "企业市场扩张",
+        date: "2026年5月14日",
+        title: "Anthropic 推出中小企业版 Claude，并加速向 SMB 市场扩张",
+        desc: "Anthropic 近日推出面向小型企业的 Claude 服务，显示其获客重点正从大型企业延伸至中小企业；与此同时，Ramp 数据称 Anthropic 经验性企业客户数已首次超过 OpenAI，反映其企业市场推进出现新进展。",
+        source: "techcrunch-ai,the-verge-ai",
+        submissions: "提交3次"
+      },
+      {
+        category: "产品发布",
+        date: "2026年5月14日",
+        title: "LangChain 集中发布 Agent 开发生命周期产品矩阵",
+        desc: "LangChain 在同一时间窗口内集中发布多项面向 Agent 开发、部署、治理与可观测性的产品与更新，包括 LangSmith Engine、SmithDB、Sandboxes 正式可用、LLM Gateway、Context Hub、Managed Deep Agents 以及 Deep Agents v0.6，显示其正系统化补齐智能体基础设施栈。",
+        source: "Twitter / X,langchain",
+        submissions: "提交3次"
+      },
+      {
+        category: "安全架构披露",
+        date: "2026年5月14日",
+        title: "Perplexity 集中披露 Agent 与 Computer 的安全沙箱架构",
+        desc: "Perplexity 及其 CEO 在同一时间窗口内连续披露面向 AI Agent 和 Computer 产品的安全设计，核心包括默认硬件隔离沙箱、短时代理令牌认证、连接器数据加密以及存储与计算解耦架构机制。",
+        source: "Twitter / X",
+        submissions: "提交2次"
+      }
+    ];
+
+    const topics = [
+      "龙虾真好玩！看我OpenClaw轻松创作宝可梦4格漫画的AI 创意应用实践",
+      "OpenClaw 首次对话：模型配置与交互全解",
+      "虚拟机部署OpenClaw调用局域网Ollama模型",
+      "职场新利器，无人办公时代已来：看我用OpenClaw给自己弄个超实用的职场邮件助手",
+      "最新！OpenClaw（小龙虾） 完整安装指南！含Skills使用教程！"
+    ];
+
+    const discussions = [
+      ["user1", "Ant Design X 全新升级了哪些 AI 相关组件？", 15],
+      ["user2", "在企业内网环境中，如何优雅地私有化部署 DeepSeek？", 19],
+      ["user3", "求助：使用 vLLM 推理时，KV Cache 爆显存怎么排查？", 23],
+      ["user4", "探讨：大模型上下文从 128k 涨到 1M 后，RAG 还需要吗？", 27],
+      ["user5", "感觉前端真的要被 Vibe Coding 颠覆了...", 31],
+      ["user6", "有人拿到 OpenAI Orion 的内测资格了吗？", 35],
+      ["user7", "有没有好用的本地代码补全大模型推荐？", 39],
+      ["user8", "关于 React 19 Compiler 的几点使用感受", 15],
+      ["user9", "Transformer 架构会被 Mamba 彻底取代吗？", 19],
+      ["user10", "分享一个自己写的 Dify 微信机器人插件", 23]
+    ];
+
+    const authors = [
+      ["算法大拿_Jack", "228.9万 人气 · 1.1万 原创", "JackDev"],
+      ["前端极客_Amy", "156.2万 人气 · 8千 原创", "AmyUX"],
+      ["架构师_Chris", "340.5万 人气 · 2.3万 原创", "ChrisArch"],
+      ["AI研究员_Lily", "98.4万 人气 · 5千 原创", "LilyAI"],
+      ["开源贡献者_Bob", "112.3万 人气 · 6千 原创", "BobOpen"]
+    ];
+
+    const events = [
+      ["“沪”联万物·智见未来", "HarmonyOS 架构演进与创新开发实战", "精彩回放"],
+      ["端侧大模型部署实战沙龙", "让 AI 在你的树莓派上流畅运行", "正在直播"],
+      ["AIGC 图像生成前沿峰会", "从 Stable Diffusion 到视频生成的演进", "即将开始"]
+    ];
+
+    const articleDetail = {
+      title: "IT 人#摸鱼计划# 21天AI话题写作挑战：六大技术方向，双重好礼等你拿！",
+      tags: ["推荐", "原创"],
+      author: "51CTO博客",
+      time: "2026-04-28 17:24:48",
+      origin: "开发平台",
+      field: "代码人生",
+      views: "5782",
+      previous: "零代码 1 分钟做应用！体验秒搭 Meoo，抽 51CTO 定制周边！",
+      next: "AI学习成长记｜你的解题故事，值得被看见",
+      comments: [
+        ["尼古拉斯舞王", "小助手，夏天到了能不能给个户外露营的桌子啊。谢谢小助手！", "14小时前", "点赞"],
+        ["小官儿不大", "下次搞个露营帐篷，齐活了", "2天前", "点赞1"],
+        ["小白徐的技术部落格", "下个月可以搞个露营桌子，凑齐露营装备", "3天前", "点赞"]
+      ]
+    };
+    let revealObserver = null;
+
+    function articleCard(article, index) {
+      const badges = article.badges.map((badge) => `<span class="badge">${badge}</span>`).join("");
+      return `
+        <article class="article-card" onclick="openDetail(${index})">
+          <div class="article-main">
+            <div>
+              <div class="tags"><span class="label">${article.type}</span>${badges}</div>
+              <h3 class="article-title">${article.title}</h3>
+              <p class="article-desc">${article.desc}</p>
+            </div>
+            <div class="article-thumb"><img src="${article.image}" alt="${article.title}"></div>
+          </div>
+          <div class="article-meta">
+            <div class="author">
+              <img src="${article.avatar}" alt="${article.author}">
+              <span>${article.author} · ${article.time}</span>
+            </div>
+            <div class="article-actions">
+              <span><i class="ph ph-eye"></i>${article.views}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      document.getElementById("hotFeed").innerHTML = articles.map(listArticleCard).join("");
+      renderArticleCategories();
+      renderArticleList();
+      const topicList = document.getElementById("topicList");
+      if (topicList) {
+        topicList.innerHTML = topics.map(topicTemplate).join("");
+      }
+      document.getElementById("topicPageList").innerHTML = topics.map(topicTemplate).join("");
+      renderCourseCategories();
+      renderCourseFilters();
+      renderCourses();
+      document.getElementById("discussionBullets").innerHTML = [...discussions, ...discussions].map(discussionTemplate).join("");
+      document.getElementById("discussionPageBullets").innerHTML = [...discussions, ...discussions].map(discussionTemplate).join("");
+      document.getElementById("homeNewsList").innerHTML = `
+        <div class="news-rank-head">
+          <div class="news-rank-title"><i class="ph-fill ph-fire"></i>热点资讯</div>
+          <button type="button" class="news-rank-badge" onclick="openNewsList(event)">更多 <i class="ph ph-caret-right"></i></button>
+        </div>
+        <div class="news-rank-list">${news.slice(0, 5).map(newsPreviewTemplate).join("")}</div>
+      `;
+      renderNewsList();
+      const authorList = document.getElementById("authorList");
+      if (authorList) {
+        authorList.innerHTML = authors.map(([name, meta, seed]) => `
+          <div class="author-card">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}" alt="${name}">
+            <div class="author-info"><strong>${name}</strong><span>${meta}</span></div>
+            <button class="follow-btn" onclick="showToast('已关注 ${name}')">+关注</button>
+          </div>
+        `).join("");
+      }
+      const eventRow = document.getElementById("eventRow");
+      if (eventRow) {
+        eventRow.innerHTML = events.map(([title, desc, state]) => `
+          <div class="course-card">
+            <div style="height:118px;background:linear-gradient(180deg,#e6f0ff,#fff);display:flex;flex-direction:column;justify-content:center;padding:16px;position:relative;">
+              <strong style="color:#ef4444;font-style:italic;font-size:14px;">51CTO</strong>
+              <span style="position:absolute;right:12px;top:12px;padding:4px 8px;border-radius:999px;background:#fff;color:var(--brand);font-size:11px;font-weight:900;">${state}</span>
+              <h3 style="margin:12px 0 4px;color:#1e3a8a;font-size:18px;line-height:1.2;">${title}</h3>
+              <p style="margin:0;color:#667085;font-size:12px;">${desc}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+      setupScrollReveal();
+    }
+
+    function renderArticleList() {
+      document.getElementById("articleListFeed").innerHTML = articles.map((article, index) => (
+        listArticleCard(article, index, { noImage: index % 2 === 1 })
+      )).join("");
+      setupScrollReveal();
+    }
+
+    function renderArticleCategories() {
+      const activeCategory = articleCategories.find((category) => category.name === activeArticleCategory);
+      const subCategories = activeCategory?.children || [];
+      document.getElementById("articleCategoryList").innerHTML = `
+        <div class="article-category-tabs">
+          ${articleCategories.map(categoryTemplate).join("")}
+        </div>
+        ${subCategories.length ? `
+          <div class="article-subcategory-tabs">
+            ${["全部", ...subCategories].map((name) => `
+              <button class="subcategory-item ${activeArticleSubCategory === name ? "active" : ""}" onclick="switchArticleSubCategory('${name}')">${name}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function renderNewsList() {
+      document.getElementById("newsList").innerHTML = `<div class="news-timeline">${news.map(newsListTemplate).join("")}</div>`;
+      setupScrollReveal();
+    }
+
+    function renderCourseCategories() {
+      document.getElementById("courseCategoryList").innerHTML = courseCategories.map((name) => `
+        <button class="course-tab ${activeCourseCategory === name ? "active" : ""}" onclick="switchCourseCategory('${name}')">${name}</button>
+      `).join("");
+    }
+
+    function renderCourseFilters() {
+      document.getElementById("courseFilterList").innerHTML = courseFilters.map((name) => `
+        <button class="course-filter ${activeCourseFilter === name ? "active" : ""}" onclick="switchCourseFilter('${name}')">${name}</button>
+      `).join("");
+    }
+
+    function renderCourses() {
+      document.getElementById("courseList").innerHTML = courses.map(courseTemplate).join("");
+      setupScrollReveal();
+    }
+
+    function switchCourseCategory(name) {
+      activeCourseCategory = name;
+      renderCourseCategories();
+      renderCourses();
+      showToast(`已切换：${name}`);
+    }
+
+    function switchCourseFilter(name) {
+      activeCourseFilter = name;
+      renderCourseFilters();
+      renderCourses();
+      showToast(`已筛选：${name}`);
+    }
+
+    function searchCourses() {
+      const keyword = document.getElementById("courseSearchInput").value.trim();
+      showToast(keyword ? `搜索：${keyword}` : "请输入关键词");
+    }
+
+    function courseTemplate(course) {
+      return `
+        <article class="learning-course-card" onclick="showToast('开始学习')">
+          <div class="learning-cover ${course.theme}">
+            <strong>${course.subtitle}</strong>
+            <span>${course.title}</span>
+          </div>
+          <div class="learning-body">
+            <h3>${course.title}</h3>
+            <div class="learning-meta">
+              <span>${course.hours} · ${course.learners}</span>
+              <span>${course.rating}</span>
+            </div>
+            <p class="learning-desc">${course.desc}</p>
+            <div class="learning-price">${course.price}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function categoryTemplate({ icon, name, children }) {
+      const active = activeArticleCategory === name;
+      return `
+        <button class="category-item ${active ? "active" : ""}" onclick="switchArticleCategory('${name}')">
+          <i class="ph ${icon}"></i>
+          <span>${name}</span>
+          ${children?.length ? `<i class="ph ph-caret-right category-arrow"></i>` : ""}
+        </button>
+      `;
+    }
+
+    function switchArticleCategory(name) {
+      activeArticleCategory = name;
+      const category = articleCategories.find((item) => item.name === name);
+      activeArticleSubCategory = category?.children?.length ? "全部" : "";
+      renderArticleCategories();
+      renderArticleList();
+      showToast(`已切换：${name}`);
+    }
+
+    function switchArticleSubCategory(name) {
+      activeArticleSubCategory = name;
+      renderArticleCategories();
+      renderArticleList();
+      showToast(`已筛选：${name}`);
+    }
+
+    function listArticleCard(article, index, options = {}) {
+      const noImageClass = options.noImage ? " no-image" : "";
+      const tagList = [
+        ["原创", ""],
+        ...(index === 0 ? [["置顶", "pinned"]] : []),
+        ...(index < 3 ? [["精选", "featured"]] : [])
+      ];
+      const articleTags = tagList.map(([text, className]) => (
+        `<span class="original-badge ${className}">${text}</span>`
+      )).join("");
+      return `
+        <article class="list-article-card${noImageClass}" onclick="openDetail(${index})">
+          <div class="list-article-head">
+            <h3>${articleTags}${article.title}</h3>
+          </div>
+          <div class="list-article-main">
+            <p>${article.desc}</p>
+          </div>
+          <div class="list-article-side">
+            <div class="list-article-thumb">
+              <img src="${article.image}" alt="${article.title}">
+            </div>
+          </div>
+          <div class="list-article-meta">
+            <div class="list-article-author">
+              <img src="${article.avatar}" alt="${article.author}">
+              <strong>${article.author}</strong>
+              <span>|</span>
+              <span>${article.time}</span>
+            </div>
+            <div class="list-article-views"><i class="ph ph-eye"></i>${article.views}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function discussionTemplate([seed, text, count]) {
+      return `
+        <div class="bullet">
+          <div class="bullet-content">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}" alt="用户头像">
+            <span>${text}</span>
+          </div>
+          <button class="bullet-like" data-liked="false" onclick="toggleBulletLike(this, event)">
+            <i class="ph ph-thumbs-up"></i><span>${count}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function newsPreviewTemplate(item, index) {
+      const mentionCount = Number(item.submissions.match(/\d+/)?.[0] || 1);
+      const heat = heatFlameTemplate(mentionCount);
+      if (index === 0) {
+        return `
+          <div class="news-item">
+            <p>${item.title}</p>
+            <strong class="news-heat">${heat}</strong>
+          </div>
+        `;
+      }
+      return `
+        <div class="news-item">
+          <div>
+            <p>${item.title}</p>
+          </div>
+          <strong class="news-heat">${heat}</strong>
+        </div>
+      `;
+    }
+
+    function heatFlameTemplate(count) {
+      return `<span aria-label="提及${count}次">🔥</span>`;
+    }
+
+    function newsListTemplate(item) {
+      const mentionCount = Number(item.submissions.match(/\d+/)?.[0] || 1);
+      const heat = heatFlameTemplate(mentionCount);
+      return `
+        <article class="news-list-item">
+          <div class="news-list-head">
+            <div class="news-list-tags">
+              <span class="news-category">${item.category}</span>
+              <span class="news-date"><i class="ph ph-clock"></i>${item.date}<strong class="news-heat">${heat}</strong></span>
+            </div>
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="news-source">来源：${item.source}</div>
+        </article>
+      `;
+    }
+
+    function topicTemplate(item) {
+      return `<li onclick="switchPage('topics')">${item}</li>`;
+    }
+
+    function switchPage(page) {
+      closeMoreMenu();
+      document.getElementById("detail").classList.remove("active");
+      document.getElementById("detail").setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (page === "list") {
+        renderArticleList();
+      }
+      if (page === "news") {
+        renderNewsList();
+      }
+      document.querySelectorAll(".page").forEach((node) => node.classList.remove("active"));
+      const targetPage = document.getElementById(`page-${page}`);
+      if (!targetPage) {
+        switchPage("home");
+        return;
+      }
+      targetPage.classList.add("active");
+      document.querySelectorAll(".tab").forEach((node) => {
+        node.classList.toggle("active", node.dataset.page === page);
+      });
+      setupScrollReveal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openNewsList(event) {
+      event?.stopPropagation();
+      switchPage("news");
+    }
+
+    function toggleMoreMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById("moreMenu");
+      const mask = document.getElementById("moreMask");
+      const trigger = event.currentTarget;
+      const isOpen = menu.classList.toggle("show");
+      mask?.classList.toggle("show", isOpen);
+      menu.setAttribute("aria-hidden", String(!isOpen));
+      mask?.setAttribute("aria-hidden", String(!isOpen));
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMoreMenu() {
+      const menu = document.getElementById("moreMenu");
+      const mask = document.getElementById("moreMask");
+      const trigger = document.querySelector(".top-actions .icon-btn");
+      if (!menu) return;
+      menu.classList.remove("show");
+      mask?.classList.remove("show");
+      menu.setAttribute("aria-hidden", "true");
+      mask?.setAttribute("aria-hidden", "true");
+      trigger?.setAttribute("aria-expanded", "false");
+    }
+
+    function handleMoreAction(text) {
+      closeMoreMenu();
+      showToast(text);
+    }
+
+    function openDetail(index) {
+      const article = articles[index];
+      document.getElementById("detailCover").src = article.image;
+      renderArticleDetail();
+      document.getElementById("detail").classList.add("active");
+      document.getElementById("detail").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      setupScrollReveal();
+    }
+
+    function renderArticleDetail() {
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-badges">
+          ${articleDetail.tags.map((tag) => `<span class="badge">${tag}</span>`).join("")}
+        </div>
+        <h1>${articleDetail.title}</h1>
+        <div class="detail-meta">
+          <span>${articleDetail.author}</span>
+          <span>${articleDetail.time}</span>
+          <span>文章来源：${articleDetail.origin}</span>
+          <span>文章分类：${articleDetail.field}</span>
+          <span>阅读数：${articleDetail.views}</span>
+          <span>©著作权</span>
+        </div>
+        <p>短短两三年，AI从“新奇的玩具”变成了“不可或缺的搭档”。你我的工作方式被悄然改写，代码由AI补全、文档由AI起草、设计由AI出稿、决策由AI辅助。曾经觉得遥远的AGI，如今已在每个开发者的IDE里若隐若现。</p>
+        <p><strong>这是一次面向所有博主的征文活动。无论你是：</strong></p>
+        <div class="article-quote">
+          深耕AI领域多年的技术老兵；<br>
+          刚入行不久、充满热情的新锐开发者；<br>
+          在企业内部推动AI落地的实践者；<br>
+          还是利用业余时间研究开源项目的技术爱好者；
+        </div>
+        <p>我们都期待看到您的分享。</p>
+        <p>本次活动覆盖AI技术全栈，从底层模型到上层应用，从开发工具到算力平台。我们希望搭建一个开放的技术交流舞台，让好的经验被看见，让好的实践被传播。</p>
+        <div class="detail-actions">
+          <button class="detail-action" onclick="showToast('已点赞')"><i class="ph-fill ph-thumbs-up"></i><span>赞</span></button>
+          <button class="detail-action" onclick="showToast('已收藏')"><i class="ph-fill ph-star"></i><span>1收藏</span></button>
+          <button class="detail-action" onclick="showToast('查看评论')"><i class="ph-fill ph-chat-circle"></i><span>37评论</span></button>
+          <button class="detail-action" onclick="showToast('已分享')"><i class="ph-fill ph-share-fat"></i><span>分享</span></button>
+          <button class="detail-action" onclick="showToast('已举报')"><i class="ph-fill ph-warning"></i><span>举报</span></button>
+        </div>
+        <div class="article-nav">
+          <div>上一篇：${articleDetail.previous}</div>
+          <div>下一篇：${articleDetail.next}</div>
+        </div>
+        <div class="comment-box">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=commenter" alt="评论头像">
+          <input type="text" placeholder="提问和评论都可以，用心的问题会被更多人看到">
+          <button onclick="showToast('评论已发布')">评论</button>
+        </div>
+        <div class="comments-head">
+          <strong>全部评论 <span style="color:#98a2b3;font-weight:700;">(37)</span></strong>
+          <span>最新</span>
+        </div>
+        <div class="comment-list">
+          ${articleDetail.comments.map(([name, text, time, action]) => `
+            <div class="comment-item">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}" alt="${name}">
+              <div class="comment-content">
+                <div class="comment-title"><strong>${name}</strong><span>${time}</span></div>
+                <p>${text}</p>
+                <div class="comment-tools"><span><i class="ph ph-chat-circle"></i> 回复</span><span><i class="ph ph-thumbs-up"></i> ${action}</span></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      setupScrollReveal();
+    }
+
+    function setupScrollReveal() {
+      const selectors = [
+        ".section-head",
+        ".article-card",
+        ".list-article-card",
+        ".discussion-card",
+        ".news-card",
+        ".news-list-item",
+        ".topic-card",
+        ".author-card",
+        ".course-card",
+        ".learning-course-card",
+        ".profile-card",
+        ".profile-join-card",
+        ".profile-post-card",
+        ".detail-body",
+        ".comment-item"
+      ].join(",");
+
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: "0px 0px -8% 0px"
+        });
+      }
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll(selectors).forEach((node, index) => {
+          if (node.dataset.revealBound === "true") return;
+          node.dataset.revealBound = "true";
+          node.classList.add("reveal-card");
+          node.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 90}ms`);
+          revealObserver.observe(node);
+        });
+      });
+    }
+
+    function closeDetail() {
+      document.getElementById("detail").classList.remove("active");
+      document.getElementById("detail").setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+    }
+
+    function toggleBulletLike(button, event) {
+      event.stopPropagation();
+      const liked = button.dataset.liked === "true";
+      const countNode = button.querySelector("span");
+      const iconNode = button.querySelector("i");
+      const nextCount = Number(countNode.textContent) + (liked ? -1 : 1);
+      button.dataset.liked = liked ? "false" : "true";
+      button.classList.toggle("liked", !liked);
+      button.classList.add("bump");
+      iconNode.className = liked ? "ph ph-thumbs-up" : "ph-fill ph-thumbs-up";
+      countNode.textContent = String(nextCount);
+      window.setTimeout(() => button.classList.remove("bump"), 360);
+    }
+
+    function submitDiscussion(inputId = "discussionInput") {
+      const input = document.getElementById(inputId);
+      const text = input.value.trim();
+      if (!text) {
+        showToast("请输入评论内容");
+        return;
+      }
+
+      discussions.unshift(["Me", text, 0]);
+      document.getElementById("discussionBullets").innerHTML = [...discussions, ...discussions].map(discussionTemplate).join("");
+      document.getElementById("discussionPageBullets").innerHTML = [...discussions, ...discussions].map(discussionTemplate).join("");
+      input.value = "";
+      showToast("评论已发送");
+    }
+
+    document.addEventListener("click", closeMoreMenu);
+
+    render();
+  </script>
+</body>
+</html>
